@@ -15,6 +15,10 @@ class Destino {
 
 // Base de datos
 let descrip_destinos_españa = [
+  new Destino("España", 1400, "Cultural", 3),
+  new Destino("España", 1700, "Cultural", 5),
+  new Destino("España", 2000, "Cultural", 7),
+  new Destino("España", 2500, "Cultural", 10),
   new Destino("España", 800, "Aventura", 3),
   new Destino("España", 1100, "Aventura", 5),
   new Destino("España", 1400, "Aventura", 7),
@@ -78,6 +82,14 @@ while (respuesta != "5" && respuesta) {
 }
 
 function mostrarMenu() {
+  let opcionesDestinos = {
+    1: "España",
+    2: "Italia",
+    3: "Francia",
+    4: "Inglaterra",
+    5: "Salir",
+  };
+
   let destinoElegido = Number(
     prompt(
       "¿A qué destino querés viajar?\n1) España\n2) Italia\n3) Francia\n4) Inglaterra\n5) Salir"
@@ -86,13 +98,23 @@ function mostrarMenu() {
 
   if (destinoElegido === 5) {
     alert("¡Gracias por visitarnos!");
+    console.log("El usuario salió del menú.");
     return false;
-  }
-
-  if (destinoElegido < 1 || destinoElegido > 5) {
+  } else if (destinoElegido < 1 || destinoElegido > 5) {
     alert("Opción inválida. Volvé a intentarlo.");
     return true;
+  } else {
+    console.log(
+      "El usuario eligió la opción " + opcionesDestinos[destinoElegido] + "."
+    );
   }
+
+  let opcionesDias = {
+    1: 3,
+    2: 5,
+    3: 7,
+    4: 10,
+  };
 
   let diasElegidos = Number(
     prompt("¿Cuántos días querés quedarte?\n1) 3\n2) 5\n3) 7\n4) 10")
@@ -101,7 +123,17 @@ function mostrarMenu() {
   if (diasElegidos < 1 || diasElegidos > 4) {
     alert("Cantidad de días inválida.");
     return true;
+  } else {
+    console.log(
+      "El usuario eligió la opción " + opcionesDias[diasElegidos] + " días."
+    );
   }
+
+  let opcionesTipo = {
+    1: "Aventura",
+    2: "Relax",
+    3: "Cultural",
+  };
 
   let tipoElegido = Number(
     prompt("¿Qué tipo de viaje querés?\n1) Aventura\n2) Relax\n3) Cultural")
@@ -110,6 +142,10 @@ function mostrarMenu() {
   if (tipoElegido < 1 || tipoElegido > 3) {
     alert("Tipo de viaje inválido.");
     return true;
+  } else {
+    console.log(
+      "El usuario eligió la opción " + opcionesTipo[tipoElegido] + "."
+    );
   }
 
   let nombreDestino = "";
@@ -158,6 +194,7 @@ function mostrar_busqueda_completa(destino, dias, tipo) {
       mensaje += `- ${paquete.nombreDestino} | ${paquete.tipo} | ${paquete.días} días | $${paquete.precio}\n`;
     }
   }
+  console.log(mensaje);
 
   if (mensaje === "Opciones encontradas:\n") {
     alert("No hay paquetes disponibles con esas características.");
